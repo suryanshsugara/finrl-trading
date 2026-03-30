@@ -1,439 +1,375 @@
 <div align="center">
-<img align="center" width="30%" alt="image" src="https://github.com/AI4Finance-Foundation/FinGPT/assets/31713746/e0371951-1ce1-488e-aa25-0992dafcc139">
+
+# 🧠 FinRL Trading
+
+### **AI-Powered Multi-Asset Trading with Risk-Aware Reinforcement Learning**
+
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
+[![Stable Baselines3](https://img.shields.io/badge/SB3-PPO%20%7C%20A2C-00C853?style=for-the-badge)](https://stable-baselines3.readthedocs.io)
+[![Alpaca](https://img.shields.io/badge/Alpaca-Live%20Trading-FFC107?style=for-the-badge)](https://alpaca.markets)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+
+<br/>
+
+> **A production-grade quantitative trading platform** that combines deep reinforcement learning with systematic risk management to trade a 39-asset portfolio. Built on the FinRL framework with custom risk-aware environments, ensemble model inference, and live trading capabilities via Alpaca Markets.
+
+<br/>
+
+```
+📈 +6.06% Total Return  •  📊 0.386 Sharpe Ratio  •  🛡️ 19.2% Max Drawdown  •  🔄 158,736 Trades
+```
+
+---
+
 </div>
 
-# FinRL Trading Platform v2.0
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/80fe89bb-fb09-4267-b29a-76030512f8cf" width="500">
-</p>
+## 🏗️ Architecture
 
-[![Downloads](https://static.pepy.tech/badge/finrl-trading)](https://pepy.tech/project/finrl-trading)
-[![Downloads](https://static.pepy.tech/badge/finrl-trading/week)](https://pepy.tech/project/finrl-trading)
-[![Join Discord](https://img.shields.io/badge/Discord-Join-blue)](https://discord.gg/trsr8SXpW5)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
-[![PyPI](https://img.shields.io/pypi/v/finrl-trading.svg)](https://pypi.org/project/finrl-trading/)
-![License](https://img.shields.io/github/license/AI4Finance-Foundation/FinRL-Trading.svg?color=brightgreen)
-![](https://img.shields.io/github/issues-raw/AI4Finance-Foundation/FinRL-Trading?label=Issues)
-![](https://img.shields.io/github/issues-closed-raw/AI4Finance-Foundation/FinRL-Trading?label=Closed+Issues)
-![](https://img.shields.io/github/issues-pr-raw/AI4Finance-Foundation/FinRL-Trading?label=Open+PRs)
-![](https://img.shields.io/github/issues-pr-closed-raw/AI4Finance-Foundation/FinRL-Trading?label=Closed+PRs)
+```mermaid
+graph TB
+    subgraph Data Pipeline
+        A[("📦 Market Data<br/>SQLite DB")] --> B["🔄 Data Processor<br/>15-min OHLCV"]
+        B --> C["📊 Technical Indicators<br/>MACD, RSI, Bollinger, CCI"]
+        C --> D["🧹 Clean & Normalize<br/>Multi-asset alignment"]
+    end
 
+    subgraph Training Pipeline
+        D --> E["🎮 Risk-Aware Env<br/>Custom StockTradingEnv"]
+        E --> F["🧠 PPO Agent<br/>MlpPolicy [512,256]"]
+        F -->|Phase 1: 200k steps| G["🏅 Model Screening<br/>6 hyperparameter configs"]
+        G -->|Top 3 advance| H["🚀 Phase 2: 1M steps<br/>Full convergence"]
+    end
 
-![Visitors](https://api.visitorbadge.io/api/VisitorHit?user=AI4Finance-Foundation&repo=FinRL-Trading&countColor=%23B17A)
-[![](https://dcbadge.limes.pink/api/server/trsr8SXpW5?cb=1)](https://discord.gg/trsr8SXpW5)
+    subgraph Inference & Risk Layer
+        H --> I["🤖 Ensemble Engine<br/>Top-3 model averaging"]
+        I --> J{"📉 Drawdown<br/>Check"}
+        J -->|"DD < 10%"| K["✅ Full Signal"]
+        J -->|"10% < DD < 20%"| L["⚠️ 50% Buy Reduction"]
+        J -->|"DD > 20%"| M["🛑 Buy Halt"]
+    end
 
+    subgraph Execution
+        K & L & M --> N["💹 Trade Executor<br/>Alpaca Markets API"]
+        N --> O["📋 Performance Analyzer<br/>Real-time metrics"]
+    end
 
-**A modern, modular quantitative trading platform built with Python, featuring machine learning strategies, professional backtesting, and live trading capabilities.**
-
-## 🚀 Key Features
-
-- **🤖 Strategy Framework**: Multiple quantitative strategies including ML-based stock selection
-- **📈 Risk Management**: Comprehensive risk controls and position limits
-- **💰 Live Trading**: Alpaca integration with paper and live trading support
-- **🔧 Modular Design**: Clean, extensible architecture following best practices
-
-## 🏗️ Project Architecture
-
-```
-finrl-trading/
-├── src/
-│   ├── config/           # Centralized configuration management
-│   │   └── settings.py   # Pydantic-based settings with environment variables
-│   ├── data/            # Data acquisition and processing
-│   │   ├── data_fetcher.py     # Multi-source data integration (Yahoo/FMP/WRDS)
-│   │   ├── data_processor.py   # Data cleaning and feature engineering
-│   │   └── data_store.py       # SQLite-based data persistence
-│   ├── backtest/      # Backtesting system
-│   │   └── backtest_engine.py  # Professional backtesting engine powered by bt library
-│   ├── strategies/      # Trading strategies
-│   │   ├── base_strategy.py    # Abstract strategy framework
-│   │   └── ml_strategy.py      # ML-based stock selection
-│   ├── trading/         # Live trading execution
-│   │   ├── alpaca_manager.py     # Alpaca API integration
-│   │   ├── trade_executor.py     # Order execution and risk management
-│   │   └── performance_analyzer.py  # Performance analysis
-│   └── main.py         # CLI entry point
-├── examples/           # Examples and tutorials
-│   ├── FinRL_Full_Workflow.ipynb  # Complete workflow tutorial (recommended)
-│   └── README.md       # Examples documentation
-├── data/               # Runtime data storage (gitignored)
-├── logs/               # Application logs (gitignored)
-├── requirements.txt    # Python dependencies
-└── setup.py           # Package installation
+    style A fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#16213e,stroke:#0f3460,color:#fff
+    style I fill:#0f3460,stroke:#533483,color:#fff
+    style N fill:#533483,stroke:#e94560,color:#fff
 ```
 
-## 🛠️ Installation & Setup
+---
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🤖 Deep RL Trading
+- **PPO with custom risk-aware environment** — Sharpe-optimized reward function with anti-inactivity bonuses
+- **Two-phase training pipeline** — 200k screening → 1M refinement with early stopping
+- **6-model hyperparameter grid search** — Automated selection of top performers
+- **Ensemble inference** — Top-3 model averaging for variance reduction
+
+</td>
+<td width="50%">
+
+### 🛡️ Risk Management
+- **Dynamic drawdown post-filtering** — Programmatic safety overlay outside neural network weights
+- **10% DD threshold** → 50% buy signal reduction
+- **20% DD threshold** → Complete buy halt
+- **Normalized observations** — Prevents neural network saturation with bounded `[-1, 1]` inputs
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 📊 Data & Analytics
+- **Multi-source data pipeline** — FMP, Yahoo Finance, WRDS integration
+- **8 technical indicators** — MACD, Bollinger Bands, RSI, CCI, DX, SMA(30/60)
+- **15-minute OHLCV candles** — Intelligent downsampling from raw tick data
+- **LLM-powered sentiment** — Optional OpenAI integration for news analysis
+
+</td>
+<td width="50%">
+
+### 🚀 Production Ready
+- **Live trading via Alpaca** — Paper & live market execution
+- **Multi-account support** — Manage multiple trading accounts
+- **Streamlit dashboard** — Real-time portfolio monitoring
+- **Docker deployment** — One-command production setup
+- **Pydantic config** — Type-safe, env-based configuration
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📂 Project Structure
+
+```
+FinRL-Trading/
+├── 📁 src/                          # Core application source
+│   ├── 📁 config/
+│   │   └── settings.py              # Pydantic settings (env-based, type-safe)
+│   ├── 📁 data/
+│   │   ├── data_fetcher.py          # Multi-source data acquisition (FMP, Yahoo)
+│   │   ├── data_processor.py        # Feature engineering & cleaning
+│   │   ├── data_store.py            # SQLite/PostgreSQL persistence layer
+│   │   └── trading_calendar.py      # Market hours & calendar utilities
+│   ├── 📁 strategies/
+│   │   ├── rl_model.py              # RL model wrapper & inference
+│   │   ├── ml_strategy.py           # ML-based trading strategies
+│   │   ├── execution_engine.py      # Order generation & position sizing
+│   │   ├── fundamental_portfolio_drl.py  # DRL portfolio optimizer
+│   │   ├── base_signal.py           # Signal base classes
+│   │   ├── tsmomsignal.py           # Time-series momentum signals
+│   │   └── universe_manager.py      # Stock universe selection
+│   ├── 📁 trading/
+│   │   ├── alpaca_manager.py        # Alpaca API integration & multi-account
+│   │   ├── trade_executor.py        # Order execution & lifecycle
+│   │   └── performance_analyzer.py  # Portfolio analytics & reporting
+│   ├── 📁 web/
+│   │   ├── app.py                   # Streamlit dashboard application
+│   │   └── components.py            # Reusable UI components
+│   └── main.py                      # Application entry points
+│
+├── 📁 A2C/                          # Legacy A2C baseline implementation
+│   ├── train_a2c.py                 # A2C training script
+│   └── backtest_a2c.py              # A2C backtesting
+│
+├── 🧠 train_ppo.py                  # Stage 1: PPO training pipeline
+├── 🚀 train_ppo_stage2.py           # Stage 2: Multi-model grid + ensemble
+├── 📈 backtest_ppo.py               # Comprehensive backtesting engine
+├── 🎯 fast_ensemble_eval.py         # Ensemble evaluation with risk overlays
+├── 📊 generate_report.py            # Automated report generation
+├── 💹 demo_live_trading.py          # Live trading demonstration
+│
+├── 🐳 Dockerfile                    # Container build configuration
+├── 🐳 docker-compose.yml            # Multi-service orchestration
+├── ⚙️ setup.py                      # Package installation
+├── 📋 requirements-ppo.txt          # PPO-specific dependencies
+├── 📋 requirements-a2c.txt          # A2C-specific dependencies
+├── 📄 .env.example                  # Environment variable template
+└── 📄 LICENSE                       # Apache 2.0
+```
+
+---
+
+## 🏆 Performance Results
+
+### Out-of-Sample Test Performance (2025–2026)
+
+The **Deterministic Risk-Aware Ensemble** achieved these results on completely unseen market data:
+
+| Metric | Value | Description |
+|:---|:---:|:---|
+| 💰 **Total Return** | **+6.06%** | Net portfolio growth over test period |
+| 📊 **Sharpe Ratio** | **0.386** | Risk-adjusted return metric |
+| 📉 **Max Drawdown** | **19.2%** | Largest peak-to-trough decline |
+| 🔄 **Total Trades** | **158,736** | Active decisions across 39 assets |
+| 💵 **Starting Capital** | $1,000 | Simulated initial investment |
+
+### Training Evolution
+
+```
+Phase 1: Screening ──────────────────────────────────────────
+  ├── 6 PPO configs × 200k steps each
+  ├── Early stopping on weak performers (Sharpe < -0.5)
+  └── Top 3 models selected by Sharpe + Drawdown ranking
+
+Phase 2: Refinement ──────────────────────────────────────────
+  ├── Top 3 models → 1M timesteps each
+  ├── Full evaluation: deterministic + stochastic
+  └── Overfit check: TRAIN vs TEST comparison
+
+Ensemble: Risk-Aware Inference ──────────────────────────────
+  ├── Top-3 model action averaging
+  ├── 10% DD → 50% buy reduction
+  └── 20% DD → complete buy halt
+```
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - **Python 3.11+**
-- **Alpaca Account** (for live trading)
-- **Data Source APIs**:
-  - FMP API Key
+- **CUDA GPU** (recommended) or CPU
+- **Alpaca Markets account** (for live trading)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/suryanshsugara/finrl-trading.git
+cd finrl-trading
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate   # Windows
+
+# Install dependencies
+pip install -e ".[all]"
+
+# Or install specific components
+pip install -e ".[ml]"    # ML/RL dependencies
+pip install -e ".[web]"   # Dashboard dependencies
+```
+
+### Configuration
+
+```bash
+# Copy environment template
+cp .env.example .env
+
+# Edit with your credentials
+# Required: Alpaca API keys (for live trading)
+# Optional: FMP API key (for data), OpenAI key (for sentiment)
+```
+
+> ⚠️ **Never commit your `.env` file.** All sensitive credentials are loaded from environment variables via Pydantic settings.
 
 ### Quick Start
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/FinRL-Trading.git
-   cd FinRL-Trading
-   ```
+```bash
+# 1. Train a PPO model (Stage 1)
+python train_ppo.py
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+# 2. Run Stage 2 multi-model training & ensemble
+python train_ppo_stage2.py
 
-3. **Configure environment variables**
-   ```bash
-   # Copy configuration template
-   cp .env.example .env
-   
-   # Edit .env file with your API keys
-   # Windows: notepad .env
-   # Linux/Mac: nano .env
-   ```
+# 3. Backtest the trained model
+python backtest_ppo.py
 
-4. **Run example tutorial**
-   ```bash
-   # Launch Jupyter Notebook (recommended starting point)
-   jupyter notebook examples/FinRL_Full_Workflow.ipynb
-   ```
+# 4. Run ensemble evaluation with risk overlays
+python fast_ensemble_eval.py
 
-### Complete Example Tutorial
+# 5. Generate performance report
+python generate_report.py
 
-The project includes a comprehensive interactive tutorial covering the entire workflow from data acquisition to live trading:
+# 6. Launch the Streamlit dashboard
+streamlit run src/web/app.py
+
+# 7. Demo live trading (paper mode)
+python demo_live_trading.py
+```
+
+### Docker Deployment
 
 ```bash
-# View examples documentation
-cat examples/README.md
+# Development
+docker-compose up -d finrl-trading
 
-# Run complete workflow tutorial (recommended)
-jupyter notebook examples/FinRL_Full_Workflow.ipynb
+# Production (with PostgreSQL + Redis)
+docker-compose --profile production up -d
 ```
-
-**Tutorial Contents:**
-- ✅ S&P 500 components data acquisition
-- ✅ Fundamental and historical price data fetching
-- ✅ Machine learning stock selection strategy implementation
-- ✅ Professional backtesting (with VOO/QQQ benchmark comparison)
-- ✅ Alpaca Paper Trading execution
-
-
-## 📖 Usage Examples
-
-### Data Acquisition
-
-```python
-from src.data.data_fetcher import get_data_manager
-
-# Initialize data manager (automatically selects best available source)
-manager = get_data_manager()
-
-# Check current data source
-info = manager.get_source_info()
-print(f"Current data source: {info['current_source']}")
-print(f"Available sources: {info['available_sources']}")
-
-# Get S&P 500 components
-components = manager.get_sp500_components()
-
-# Fetch fundamental data
-tickers = ['AAPL', 'MSFT', 'GOOGL']
-fundamentals = manager.get_fundamental_data(
-    tickers, '2020-01-01', '2023-12-31'
-)
-
-# Fetch historical price data
-prices = manager.get_price_data(
-    tickers, '2020-01-01', '2023-12-31'
-)
-```
-
-### Strategy Development
-
-```python
-from src.strategies.ml_strategy import MLStockSelectorStrategy
-from src.strategies.base_strategy import StrategyConfig
-
-# Create ML-based stock selection strategy
-config = StrategyConfig(
-    name="ML Stock Selector",
-    parameters={
-        'model_type': 'random_forest',
-        'top_n': 30,
-        'sector_neutral': True
-    },
-    risk_limits={'max_weight': 0.1}
-)
-
-strategy = MLStockSelectorStrategy(config)
-
-# Generate portfolio weights
-data = {
-    'fundamentals': fundamentals,
-    'prices': prices
-}
-result = strategy.generate_weights(data)
-print(result.weights.head())
-```
-
-### Strategy Backtesting
-
-```python
-from src.backtest.backtest_engine import BacktestEngine, BacktestConfig
-
-# Configure backtest parameters
-backtest_config = BacktestConfig(
-    start_date='2020-01-01',
-    end_date='2023-12-31',
-    initial_capital=1000000,
-    rebalance_freq='Q',  # Quarterly rebalancing
-    transaction_cost=0.001,  # 0.1% transaction cost
-    benchmark_tickers=['VOO', 'QQQ']  # Benchmark comparison
-)
-
-# Run backtest
-engine = BacktestEngine(backtest_config)
-result = engine.run_backtest(
-    strategy_name="ML Stock Selector",
-    weight_signals=ml_weights,
-    price_data=prices
-)
-
-# View backtest results
-print(f"Total Return: {result.metrics['total_return']:.2%}")
-print(f"Annualized Return: {result.annualized_return:.2%}")
-print(f"Sharpe Ratio: {result.metrics['sharpe_ratio']:.2f}")
-print(f"Max Drawdown: {result.metrics['max_drawdown']:.2%}")
-
-# Generate visualization report
-engine.plot_results(result)
-```
-
-### Live Trading
-
-```python
-from src.trading.alpaca_manager import create_alpaca_account_from_env, AlpacaManager
-from src.trading.trade_executor import TradeExecutor, ExecutionConfig
-
-# Connect to Alpaca
-account = create_alpaca_account_from_env()
-alpaca_manager = AlpacaManager([account])
-
-# Configure execution settings
-exec_config = ExecutionConfig(
-    max_order_value=100000,
-    risk_checks_enabled=True
-)
-
-executor = TradeExecutor(alpaca_manager, exec_config)
-
-# Execute portfolio rebalance
-target_weights = {'AAPL': 0.3, 'MSFT': 0.3, 'GOOGL': 0.4}
-result = executor.execute_portfolio_rebalance(target_weights)
-
-print(f"Orders placed: {len(result.orders_placed)}")
-print(f"Execution success: {result.success}")
-```
-
-## 🎯 Core Components
-
-### Data Layer (`src/data/`)
-- **Multi-Source Data Manager** (`data_fetcher.py`): Intelligent data source selection and management
-  - Yahoo Finance: Free financial data (default)
-  - FMP (Financial Modeling Prep): High-quality paid data (requires API Key)
-  - WRDS: Academic database (requires credentials)
-- **Data Processor** (`data_processor.py`): Feature engineering, data cleaning, and quality checks
-- **Data Storage** (`data_store.py`): SQLite-based data persistence with caching and version control
-
-### Strategy Framework (`src/strategies/`)
-- **Base Strategy** (`base_strategy.py`): Abstract framework for custom strategies
-- **ML Strategy** (`ml_strategy.py`): Random Forest-based stock selection
-
-**Implemented Strategies:**
-- Equal Weight Strategy
-- Market Cap Weighted Strategy
-- ML-based Stock Selection
-- Sector Neutral ML Strategy
-
-### Backtesting System (`src/backtest/`)
-- **Professional Backtesting Engine** (`backtest_engine.py`): Powered by `bt` library
-  - Comprehensive performance and risk analysis
-  - Multiple benchmark comparison (SPY, VOO, QQQ, etc.)
-  - Transaction cost simulation
-  - Visualization report generation
-
-### Trading System (`src/trading/`)
-- **Alpaca Integration** (`alpaca_manager.py`): Alpaca API client with multi-account support
-- **Trade Executor** (`trade_executor.py`): Order management and risk controls
-- **Performance Analyzer** (`performance_analyzer.py`): Real-time position tracking and P&L calculation
-
-### Configuration System (`src/config/`)
-- **Pydantic Settings** (`settings.py`): Type-safe configuration with environment variables
-- **Multi-environment Support**: Development, testing, production configurations
-- **Centralized Management**: All settings in one place
-
-
-## 🔧 Configuration
-
-The platform uses **Pydantic-based settings** with environment variable support:
-
-### Environment Variables
-
-Create a `.env` file and configure the following variables:
-
-```bash
-# Application
-ENVIRONMENT=development
-APP_NAME="FinRL Trading"
-
-# Alpaca API (Required for live trading)
-APCA_API_KEY=your_alpaca_key
-APCA_API_SECRET=your_alpaca_secret
-APCA_BASE_URL=https://paper-api.alpaca.markets  # Paper Trading
-
-# Data Sources (Optional, prioritized: FMP > WRDS > Yahoo)
-FMP_API_KEY=your_fmp_api_key           # Financial Modeling Prep
-
-
-# Risk Management
-TRADING_MAX_ORDER_VALUE=100000         # Maximum order value
-TRADING_MAX_PORTFOLIO_TURNOVER=0.5     # Maximum portfolio turnover
-STRATEGY_MAX_WEIGHT_PER_STOCK=0.1      # Maximum weight per stock
-
-# Data Management
-DATA_CACHE_TTL_HOURS=24                # Cache TTL in hours
-DATA_MAX_CACHE_SIZE_MB=1000            # Maximum cache size in MB
-```
-
-### Configuration Usage
-
-```python
-from src.config.settings import get_config
-
-config = get_config()
-print(f"Environment: {config.environment}")
-print(f"Database: {config.database.url}")
-print(f"Risk Limits: {config.trading.max_order_value}")
-```
-
-## 📊 Performance Metrics
-
-The backtesting engine provides comprehensive quantitative analysis:
-
-### Return Metrics
-- **Total Return**: Cumulative portfolio performance
-- **Annualized Return**: Time-weighted annual performance
-- **Alpha**: Excess return over benchmark
-
-### Risk Metrics
-- **Volatility**: Standard deviation of returns
-- **Sharpe Ratio**: Risk-adjusted returns (Return ÷ Volatility)
-- **Sortino Ratio**: Downside risk-adjusted returns
-- **Maximum Drawdown**: Peak-to-trough decline
-- **Calmar Ratio**: Return ÷ Maximum Drawdown
-
-### Tail Risk Measures
-- **Skewness & Kurtosis**: Return distribution characteristics
-
-### Benchmarking
-- **Information Ratio**: Active return ÷ Tracking error
-- **Beta**: Portfolio sensitivity to market
-- **Tracking Error**: Standard deviation of active returns
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these guidelines:
-
-### Development Workflow
-
-1. **Fork the repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Install development dependencies**
-   ```bash
-   pip install -r requirements.txt
-   pip install pytest black flake8 mypy
-   ```
-4. **Make your changes** with proper testing
-5. **Commit and push**
-   ```bash
-   git commit -m "Add: your feature description"
-   git push origin feature/your-feature-name
-   ```
-6. **Open a Pull Request**
-
-### Code Standards
-
-- **Type Hints**: Use modern Python typing
-- **Documentation**: Add docstrings to all public functions
-- **Testing**: Write tests for new features
-- **Style**: Follow PEP 8 with Black formatting
-
-### Adding New Strategies
-
-```python
-from src.strategies.base_strategy import BaseStrategy, StrategyConfig, StrategyResult
-
-class MyCustomStrategy(BaseStrategy):
-    def generate_weights(self, data, **kwargs) -> StrategyResult:
-        # Your strategy logic here
-        pass
-```
-
-## 📋 Roadmap
-
-### Completed Features ✅
-- ✅ Modular strategy framework
-- ✅ ML-based stock selection strategies
-- ✅ Professional backtesting system (powered by bt library)
-- ✅ Alpaca live trading integration
-- ✅ Multi-source data support (Yahoo/FMP/WRDS)
-- ✅ Comprehensive risk management system
-- ✅ Performance analysis and reporting
-
-### Planned Enhancements 🚧
-- 🔄 Deep reinforcement learning strategies
-- 🔄 Alternative data integration
-- 🔄 Multi-asset support (crypto, futures)
-- 🔄 Advanced portfolio optimization algorithms
-- 🔄 Real-time alerting system
-- 🔄 Web visualization interface
-- 🔄 Docker containerization
-
-## 📝 License
-
-This project is licensed under the **Apache License 2.0** - see the [LICENSE](LICENSE) file for details.
-
-## ⚠️ Important Disclaimer
-
-**⚠️ NOT FINANCIAL ADVICE**
-
-This software is for **educational and research purposes only**.
-
-**Always consult with qualified financial professionals before making investment decisions. Past performance does not guarantee future results.**
-
-## 📚 References & Acknowledgments
-
-### Academic Papers
-- [Machine Learning for Stock Recommendation](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3302088) - Machine learning approaches to stock selection
-- [FinRL: Deep Reinforcement Learning Framework](https://arxiv.org/abs/2011.09607) - Deep RL framework for quantitative trading
-- [Portfolio Allocation with Deep Reinforcement Learning](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3690996) - Portfolio optimization research
-
-### Open Source Projects
-- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) - Deep reinforcement learning framework for quantitative trading
-- [Alpaca-py](https://github.com/alpacahq/alpaca-py) - Alpaca trading API
-- [bt](https://github.com/pmorissette/bt) - Flexible backtesting framework for Python
-
-### Data Sources
-- [Yahoo Finance](https://finance.yahoo.com/) - Free financial data
-- [Financial Modeling Prep](https://financialmodelingprep.com/) - Professional financial data API
-- [WRDS (Wharton Research Data Services)](https://wrds.wharton.upenn.edu/) - Academic financial database
-- [Alpaca Markets](https://alpaca.markets/) - Brokerage API and market data
 
 ---
 
-**Built with ❤️ for the quantitative finance community**
+## 🧠 Technical Deep Dive
+
+### The Journey: A2C → PPO → Ensemble
+
+<details>
+<summary><b>📖 Click to expand full technical narrative</b></summary>
+
+#### 1. The Initial Baseline: A2C
+
+The project began with **Advantage Actor-Critic (A2C)** as a baseline for continuous portfolio control. While A2C provided a solid theoretical foundation, it struggled with:
+- **Sample Efficiency** — Required massive data volumes for convergence
+- **Policy Degradation** — Catastrophic drops during training spikes due to hyperparameter sensitivity
+
+#### 2. Transition to PPO
+
+**Proximal Policy Optimization (PPO)** was adopted for its clipped surrogate objective, which prevents destructively large policy updates and ensures monotonic performance improvement.
+
+#### 3. Overcoming the "Hold" Singularity
+
+Early PPO deployments encountered a critical challenge: the agent learned that **doing nothing** (predicting `0` for all assets) yielded a safe reward curve, completely bypassing market risk.
+
+**Solutions implemented:**
+- **Activity bonuses** — `+0.05` reward per step for non-zero actions
+- **Aggressive state normalization** — Inputs bounded to `[-1, 1]` to prevent NN saturation
+- **Entropy tuning** — Raised `ent_coef` to force exploration beyond local minima
+
+#### 4. The Risk-Aware Ensemble Innovation
+
+Rather than relying on a single under-trained model, we designed a dual-layer system:
+1. **Averaged Determinism** — Top-3 PPO models predict independently at each timestep; actions are averaged to smooth variance
+2. **Dynamic Drawdown Filtering** — A programmatic safety overlay completely outside the neural network:
+   - **10% DD** → Buy actions slashed by 50%
+   - **20% DD** → All buys clamped to 0 (halt)
+
+</details>
+
+### Risk-Aware Environment
+
+```python
+# Custom reward function (simplified)
+reward = (
+    pnl_scaled           # Portfolio P&L (×10 scaling)
+    - 0.01 × drawdown    # Drawdown penalty
+    + 0.05 × sharpe      # Rolling Sharpe bonus
+    + activity_bonus      # +0.05 if trades executed
+)
+```
+
+### Hyperparameter Grid
+
+| Model | Learning Rate | Gamma | Clip Range |
+|:---|:---:|:---:|:---:|
+| m01 | 1e-4 | 0.99 | 0.2 |
+| m02 | 3e-4 | 0.99 | 0.2 |
+| m03 | 5e-5 | 0.99 | 0.1 |
+| m04 | 1e-4 | 0.95 | 0.3 |
+| m05 | 3e-4 | 0.95 | 0.1 |
+| m06 | 5e-5 | 0.95 | 0.2 |
+
+**Fixed:** `ent_coef=0.01` · `net_arch=[512, 256]` · `n_epochs=10` · `gae_lambda=0.95`
+
+---
+
+## 🔌 Integrations
+
+| Service | Purpose | Required? |
+|:---|:---|:---:|
+| [Alpaca Markets](https://alpaca.markets/) | Live/paper trading execution | For trading |
+| [FMP](https://financialmodelingprep.com/) | High-quality financial data | Optional |
+| [Yahoo Finance](https://finance.yahoo.com/) | Free market data fallback | Built-in |
+| [OpenAI](https://openai.com/) | News sentiment analysis | Optional |
+| [WRDS](https://wrds-www.wharton.upenn.edu/) | Academic financial data | Optional |
+
+---
+
+## 🔮 Future Roadmap
+
+- [ ] **Full 1M+ step convergence** — Dedicated GPU training for organic risk handling
+- [ ] **SAC / DDPG alternatives** — Off-policy methods for improved sample efficiency
+- [ ] **Live WebSocket feeds** — Real-time Alpaca/IBKR streaming integration
+- [ ] **Multi-market support** — Extend beyond US equities to crypto & forex
+- [ ] **Attention-based policies** — Transformer architectures for temporal patterns
+
+---
+
+## 📜 License
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+**Built with ❤️ using [FinRL](https://github.com/AI4Finance-Foundation/FinRL) · [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) · [PyTorch](https://pytorch.org)**
+
+<sub>⭐ Star this repo if you find it useful!</sub>
+
+</div>

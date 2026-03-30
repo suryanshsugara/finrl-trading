@@ -141,6 +141,35 @@ SecretDoc/
 examples/data/
 awsConnect
 
+# Large model files
+*.zip
+trained_models/
+best_model_stage2.zip
+tensorboard_logs/
+
+# Large data files
+*.csv
+*.html
+market_data.db
+trading_actions_*.csv
+
+# Reports & Documents (keep in releases, not repo)
+*.docx
+*.pdf
+
+# Virtual environments
+venv/
+venv_broken/
+
+# Error logs
+error.log
+
+# Backtest results
+backtest_results/
+
+# New Data (raw datasets)
+New Data/
+
 # IDE
 .vscode/
 .idea/
@@ -157,5 +186,8 @@ Thumbs.db
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Gemini
+.gemini/
 
 TODO

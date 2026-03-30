@@ -1,0 +1,19 @@
+# Core
+numpy
+pandas
+scipy
+
+# Database
+sqlalchemy
+
+# RL stack (GPU PyTorch required for rapid PPO execution)
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch
+stable-baselines3
+gymnasium
+finrl
+stockstats
+
+# Utilities
+matplotlib
+tensorboard
