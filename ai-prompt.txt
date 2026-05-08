@@ -1,0 +1,71 @@
+📝 Master GPT Progress Update Prompt — FinRL PPO Project
+
+Instruction to AI:
+
+You are an expert in reinforcement learning, quantitative finance, and FinRL pipelines. I am providing you a status update of my project. Your task is to:
+
+Interpret the current progress
+
+Highlight what’s complete vs pending
+
+Provide next actionable steps
+
+Offer suggestions for improvements or optimizations (if any)
+
+🔹 User Input Format
+
+Project: FinRL PPO — Multi-Stock Trading Bot
+
+Dataset: 39 stocks, originally 5-year 1-minute historical data (2.3 GB), currently downsampled to 15-minute candles
+
+Environment: Custom RiskAwareStockTradingEnv
+
+Reward formula: reward = pnl - 0.1*drawdown - 0.01*trades_this_step
+
+Fully integrated in training & backtesting pipelines
+
+Training Status:
+
+train_ppo_fast.py running 100k timesteps (fast 1-hour test)
+
+Hyperparameters adjusted: TOTAL_TIMESTEPS=100k, n_steps_per_env=1024, ent_coef=0.01
+
+GPU / multiprocessing active
+
+Backtesting Status:
+
+ppo_backtest.py ran on short 1.5-month period
+
+Metrics reported:
+
+Total Return: 0%
+
+Max Drawdown: $0
+
+Total Trades: 0
+
+Baseline expected (untrained model)
+
+Stage 1: Environment + reward innovation + dataset downsampling — ✅ Complete
+
+Pending / Next Stages:
+
+Stage 2: Full training, long-term backtesting, hyperparameter tuning
+
+Stage 3: Metrics evaluation, plots, optional paper trading
+
+Stage 4: Academic-grade report / documentation
+
+🔹 User Request to AI
+
+“Based on the above progress, tell me clearly:
+
+What has been successfully achieved?
+
+What is pending?
+
+What should be the next immediate steps?
+
+Any quick tips for improving training efficiency or results?
+
+How should I structure the continuation of this project tomorrow for maximum efficiency?”

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ensemble_RiskAware",
+    "split": "TEST",
+    "final_pv": 106057.37,
+    "return_pct": 6.06,
+    "max_dd_pct": 19.19,
+    "sharpe": 0.386,
+    "win_rate_pct": 49.4,
+    "trades": 158736
+  },
+  {
+    "name": "m03_lr5e5_g99_c01",
+    "split": "TEST",
+    "final_pv": 95648.95,
+    "return_pct": -4.35,
+    "max_dd_pct": 13.96,
+    "sharpe": -0.182,
+    "win_rate_pct": 49.8,
+    "trades": 140122
+  },
+  {
+    "name": "m01_lr1e4_g99_c02",
+    "split": "TEST",
+    "final_pv": 94539.8,
+    "return_pct": -5.46,
+    "max_dd_pct": 16.15,
+    "sharpe": -0.264,
+    "win_rate_pct": 50.2,
+    "trades": 210332
+  },
+  {
+    "name": "m02_lr3e4_g99_c02",
+    "split": "TEST",
+    "final_pv": 88597.66,
+    "return_pct": -11.4,
+    "max_dd_pct": 16.62,
+    "sharpe": -0.588,
+    "win_rate_pct": 49.8,
+    "trades": 246138
+  }
+]

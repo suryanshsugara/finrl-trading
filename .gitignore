@@ -141,6 +141,21 @@ SecretDoc/
 examples/data/
 awsConnect
 
+# Large generated files and models
+backtest_results/
+backtest_results.csv
+trading_actions_a2c.csv
+merged_sorted_by_company.csv
+best_model_stage2.zip
+tensorboard_logs/
+trained_models/
+trained_models_maxret/
+trained_models_phase2/
+trained_models_phase3/
+trained_models_phase4/
+venv_broken/
+final results ppo/
+
 # IDE
 .vscode/
 .idea/

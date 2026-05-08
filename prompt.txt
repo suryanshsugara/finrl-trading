@@ -1,0 +1,133 @@
+I have a working FinRL PPO multi-stock trading pipeline:
+
+39 stocks, 5-year 1-min historical data
+
+Already trained once using PPO, gave negative performance (~ -0.32)
+
+Multiprocessing via SubprocVecEnv
+
+Backtesting pipeline in place
+
+🎯 Project Goal
+
+Produce a positive-return PPO trading model
+
+Reduce drawdown and prevent overtrading
+
+Implement one clear innovation for academic grading
+
+Show full evaluation metrics + plots
+
+Keep code GPU-efficient and feasible to run
+
+⚡ Stage 1 — 1-Hour Environment Fix (Today)
+
+Objective: Create a risk-aware, innovation-ready environment for fast testing.
+
+Tasks:
+
+Modify StockTradingEnv.step() reward:
+
+Include PnL, drawdown penalty, trade penalty
+
+Optional: Sharpe-style reward
+
+Downsample dataset 1-min → 15-min, keep all 39 stocks
+
+Adjust PPO hyperparameters for fast convergence demo (50–100k timesteps)
+
+Run a short backtest (1–2 months)
+
+Log metrics: portfolio value, drawdown, trades
+
+Expected Outcome:
+
+Positive trend in short backtest
+
+Innovation in reward demonstrated
+
+Ready pipeline for full training tomorrow
+
+⚡ Stage 2 — Full Training & Fine-Tuning (Tomorrow)
+
+Objective: Train fully and tune PPO for stable positive returns.
+
+Tasks:
+
+Train on resampled dataset (15-min), full 39 stocks
+
+Proper train/test split:
+
+Train: 2021–2024
+
+Test: 2025–2026 (strictly unseen)
+
+Implement risk-adjusted reward permanently
+
+Run multiple PPO runs (5–10 models)
+
+Hyperparameter tuning:
+
+Learning rate, n_steps, batch_size, ent_coef, gamma, clip_range, policy network
+
+Evaluate model:
+
+Metrics: Return, Max Drawdown, Sharpe Ratio, Win Rate, Total Trades
+
+Plots: equity curve, drawdown curve, trade histogram
+
+⚡ Stage 3 — Backtesting & Paper Trading
+
+Objective: Validate stability and risk.
+
+Tasks:
+
+Run full backtest on test set
+
+Validate model:
+
+Positive return
+
+Max drawdown < 25%
+
+Optional paper trading:
+
+Small simulation using live data
+
+Detect slippage, API issues
+
+⚡ Stage 4 — Project Completion & Academic Polish
+
+Objective: Make the project grade-ready
+
+Deliverables:
+
+Innovation: Sharpe-style reward, ATR-based sizing, or trade penalty
+
+Metrics: Return, Sharpe, Max Drawdown, Number of Trades
+
+Visualizations: Equity curve, drawdown curve, trades distribution
+
+Documentation: Explain changes and innovation clearly
+
+Optional: Model selection summary (best model out of multiple runs)
+
+⚡ Stage 5 — Optional Scalability & Maintenance
+
+Implement dynamic retraining (periodic updates)
+
+Detect model drift
+
+Gradually scale capital allocation if trading live
+
+⚡ Notes for the AI Assistant / Developer
+
+Keep all 39 stocks
+
+Downsample data for faster runs
+
+Focus on reward innovation + metrics first
+
+Full training can take hours, but 1-hour prototype is enough for today
+
+Avoid overengineering (LSTMs, transformers, huge networks)
